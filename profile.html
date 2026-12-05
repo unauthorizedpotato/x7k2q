@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockTalk — Member Profile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf1;color:#263442;font:15px/1.55 Arial,sans-serif}
+header{background:#263d50;color:#fff;border-bottom:4px solid #7894a8}
+.top,nav div,main{max-width:1000px;margin:auto;padding-left:20px;padding-right:20px}
+.top{padding-top:22px;padding-bottom:18px}.brand{font-size:30px;font-weight:bold}.tagline{color:#c9d5de;font-size:13px}
+nav{background:#d8e1e8;border-bottom:1px solid #c4d0d9}nav div{padding-top:9px;padding-bottom:9px;color:#41576a;font-size:13px}
+main{padding-top:25px;padding-bottom:35px}.crumb{color:#71808e;font-size:13px;margin-bottom:12px}.crumb a{color:#3d6687;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.card{background:white;border:1px solid #d9e0e6;border-radius:6px;overflow:hidden;box-shadow:0 2px 7px #1e344410}
+.card-head{padding:20px 23px;border-bottom:1px solid #d9e0e6}h1{font-size:24px;line-height:1.25;margin:0 0 4px}.rank{color:#71808e;font-size:13px}
+dl{margin:0;padding:6px 23px}.row{display:grid;grid-template-columns:170px 1fr;padding:11px 0;border-bottom:1px solid #eef1f4}.row:last-child{border-bottom:0}
+dt{color:#71808e;font-size:13px}dd{margin:0}dd a{color:#3d6687}
+.footer{background:#f7f9fa;color:#617180;font-size:12px;padding:15px 23px;border-top:1px solid #d9e0e6}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">BlockTalk</div><div class="tagline">A community for Minecraft players</div></div></header>
+<nav><div>Forums&nbsp; / &nbsp;Minecraft&nbsp; / &nbsp;Members</div></nav>
+<main>
+<div class="crumb"><a href="index.html">‹ Back to thread</a></div>
+<section class="card" id="card"></section>
+</main>
+<script>
+var THREAD = "Anyone else having trouble with Minecraft recordings?";
+var MEMBERS = {
+  "mossy":        {rank:"Member",  joined:"May 2015", posts:"48",    last:"October 14, 2016", videos:true},
+  "DanielK":      {rank:"Regular", joined:"Jan 2014", posts:"316",   last:"October 14, 2016"},
+  "toast.exe":    {rank:"Member",  joined:"Aug 2016", posts:"19",    last:"October 14, 2016"},
+  "J. Miller":    {rank:"Member",  joined:"Mar 2013", posts:"102",   last:"October 15, 2016"},
+  "redstone_":    {rank:"Regular", joined:"Nov 2012", posts:"584",   last:"October 15, 2016"},
+  "Alex":         {rank:"Member",  joined:"Jun 2016", posts:"27",    last:"October 15, 2016"},
+  "CreeperFan92": {rank:"Member",  joined:"Feb 2016", posts:"63",    last:"October 16, 2016"},
+  "pixelpilot":   {rank:"Regular", joined:"Sep 2014", posts:"211",   last:"October 16, 2016"},
+  "ChrisB":       {rank:"Member",  joined:"Apr 2011", posts:"1,024", last:"October 17, 2016"}
+};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var name = new URLSearchParams(location.search).get("u");
+var m = name && Object.prototype.hasOwnProperty.call(MEMBERS, name) ? MEMBERS[name] : null;
+var html;
+if (!m) {
+  document.title = "BlockTalk — Member not found";
+  html = '<div class="card-head"><h1>Member not found</h1><div class="rank">This profile does not exist or is no longer available.</div></div>';
+} else {
+  document.title = "BlockTalk — " + name;
+  html = '<div class="card-head"><h1>' + esc(name) + '</h1><div class="rank">' + esc(m.rank) + '</div></div><dl>' +
+    '<div class="row"><dt>Joined</dt><dd>' + esc(m.joined) + '</dd></div>' +
+    '<div class="row"><dt>Posts</dt><dd>' + esc(m.posts) + '</dd></div>' +
+    '<div class="row"><dt>Last active</dt><dd>' + esc(m.last) + '</dd></div>' +
+    '<div class="row"><dt>Recent activity</dt><dd>Posted in &ldquo;' + esc(THREAD) + '&rdquo;</dd></div>' +
+    (m.videos ? '<div class="row"><dt>Video uploads</dt><dd><a href="videos.html">View videos</a></dd></div>' : '') +
+    '</dl>';
+}
+html += '';
+document.getElementById("card").innerHTML = html;
+</script>
+</body>
+</html>
